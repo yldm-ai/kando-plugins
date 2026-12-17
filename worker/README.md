@@ -4,8 +4,8 @@ A Cloudflare Worker that serves the plugin directory at the addresses Kando read
 
 | Public address | Served from |
 |---|---|
-| `https://kando.yldm.ai/plugin/index.json` | `https://yldm-tech.github.io/kando-plugins/index.json` |
-| `https://kando.yldm.ai/plugin/packs/<file>` | `https://yldm-tech.github.io/kando-plugins/packs/<file>` |
+| `https://kando.yldm.ai/plugin/index.json` | `https://yldm-ai.github.io/kando-plugins/index.json` |
+| `https://kando.yldm.ai/plugin/packs/<file>` | `https://yldm-ai.github.io/kando-plugins/packs/<file>` |
 
 The rest of `kando.yldm.ai` is the landing site and never reaches the Worker: its routes cover these two patterns only.
 
@@ -35,4 +35,4 @@ The owner deploys it once, and again only when `src/index.js` or `wrangler.toml`
 ## Caveats
 
 - GitHub Pages sets `Cache-Control: max-age=600` on everything it serves and that cannot be changed; the Worker replaces it with its own headers, so only Cloudflare's edge sees the origin's value.
-- The origin is the project site `yldm-tech.github.io/kando-plugins`. If the organisation's own site (`yldm-tech/yldm-tech.github.io`) is ever given a custom domain, GitHub redirects project sites to it, and the Worker answers `502` until `ORIGIN` is changed to the new address.
+- The origin is the project site `yldm-ai.github.io/kando-plugins`. If the organisation's own site (`yldm-tech/yldm-ai.github.io`) is ever given a custom domain, GitHub redirects project sites to it, and the Worker answers `502` until `ORIGIN` is changed to the new address.
