@@ -17,4 +17,4 @@ workers_dev = false
 
 [vars]
 # The GitHub Pages site the publish workflow deploys.
-ORIGIN = "https://yldm-tech.github.io/kando-plugins"
+ORIGIN = "https://yldm-ai.github.io/kando-plugins"

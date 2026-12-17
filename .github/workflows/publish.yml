@@ -1,6 +1,6 @@
 name: Publish
 
-# Builds every pack on main, signs the community index and deploys index.json and the pack files to this repository's GitHub Pages site (https://yldm-tech.github.io/kando-plugins/). The Cloudflare Worker in worker/ serves that site as https://kando.yldm.ai/plugin/index.json and https://kando.yldm.ai/plugin/packs/<file>, the addresses Kando reads, so the index lists each pack under the latter.
+# Builds every pack on main, signs the community index and deploys index.json and the pack files to this repository's GitHub Pages site (https://yldm-ai.github.io/kando-plugins/). The Cloudflare Worker in worker/ serves that site as https://kando.yldm.ai/plugin/index.json and https://kando.yldm.ai/plugin/packs/<file>, the addresses Kando reads, so the index lists each pack under the latter.
 #
 # Only code already on main runs here. The index key's secret, KANDO_PLUGINS_INDEX_KEY, lives in the environment publish, which only main may use, and reaches the one step that signs. Pages deployment authenticates through OIDC: only the deploy job, which runs nothing but actions/deploy-pages, can write to Pages and mint an OIDC token.
 #
@@ -29,12 +29,12 @@ concurrency:
 
 env:
   # The Kando checkout the validator and signer are built from; keep it the same as validate.yml's.
-  KANDO_REPO: yldm-tech/Kando
+  KANDO_REPO: yldm-ai/kando
   KANDO_REF: 9c8cbd4c4e149538b1c44be462b2217fd90f8782
   KANDO_PLUGIN_TOOL: ./apps/kando/cmd/kando-plugin
   # Where Kando downloads the packs from (each entry's url is this followed by the file's name), and where this workflow reads what is published now.
   PACKS_BASE: https://kando.yldm.ai/plugin/packs/
-  PAGES_ORIGIN: https://yldm-tech.github.io/kando-plugins
+  PAGES_ORIGIN: https://yldm-ai.github.io/kando-plugins
 
 jobs:
   build:
