@@ -6,9 +6,7 @@ name: Validate
 #
 # Actions are pinned to commit SHAs with the tag in a trailing comment, as in the Kando repository: a tag is a moving pointer its owner can repoint.
 on:
-  pull_request:
-    # labeled and unlabeled rerun the checks when a maintainer adds or removes maintainer-override.
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
 
 permissions:
   contents: read

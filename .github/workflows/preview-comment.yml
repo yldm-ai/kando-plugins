@@ -2,9 +2,7 @@ name: Preview comment
 
 # Posts the preview Validate wrote as one comment on the pull request, updated in place on every run. Validate runs a fork's PR with a read-only token, so it cannot comment itself; this workflow can, and is safe to give pull-requests: write because a workflow_run workflow always runs the default branch's copy of this file, never the PR's, and it never checks out or runs anything from the PR. The artifact it reads was written by a run of the PR's code, so it is handled as untrusted text: the PR number in it must be a number whose PR head is the commit Validate ran on, the comment is cut to GitHub's size limit, and @mentions in it are defused so a PR cannot ping people through the bot.
 on:
-  workflow_run:
-    workflows: [Validate]
-    types: [completed]
+  workflow_dispatch:
 
 permissions: {}
 
