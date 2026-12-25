@@ -16,7 +16,7 @@ const PASSED = ["etag", "last-modified", "content-length"];
 
 export default {
   async fetch(request, env) {
-    return handle(request, env.ORIGIN || "https://yldm-tech.github.io/kando-plugins");
+    return handle(request, env.ORIGIN || "https://yldm-ai.github.io/kando-plugins");
   },
 };
 
